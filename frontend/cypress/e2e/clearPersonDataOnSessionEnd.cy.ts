@@ -16,7 +16,7 @@ const PERSON_STORAGE = {
   },
 };
 
-const PREFERENCE_STORAGE_KEY = `${Cypress.env('appName')}-admin-store`;
+const PREFERENCE_STORAGE_KEY = `${Cypress.expose('appName')}-admin-store`;
 
 const seedStorage = (win: Cypress.AUTWindow) => {
   Object.entries(PERSON_STORAGE).forEach(([key, value]) => {
