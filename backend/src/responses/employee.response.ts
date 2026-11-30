@@ -183,12 +183,6 @@ export class Employment implements _Employment {
   @IsNumber()
   companyId?: number;
   @IsOptional()
-  @IsString()
-  startDate?: string;
-  @IsOptional()
-  @IsString()
-  endDate?: string | null;
-  @IsOptional()
   @IsNumber()
   employmentType?: number;
   @IsOptional()

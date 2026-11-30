@@ -186,6 +186,4 @@ export const toNormalizedEmployment = (e: EndedEmploymentEvent): NormalizedEmplo
   topOrgId: e.topOrgId,
   topOrgName: e.topOrgName,
   orgName: e.orgName,
-  startDate: e.hireDate,
-  endDate: e.retireDate,
 });

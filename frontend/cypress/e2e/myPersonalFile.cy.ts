@@ -186,13 +186,6 @@ describe('My personal file', () => {
     });
   });
 
-  it('shows "pågående" in the period row of ongoing employments', () => {
-    const ongoing = mockUserEmployments.data[0].employments.find((e) => !e.endDate);
-    cy.contains('table', ongoing!.title).within(() => {
-      cy.contains('pågående').should('be.visible');
-    });
-  });
-
   it('shows empty state when there are no ended employments', () => {
     cy.intercept('GET', '**/endedEmployments/**', mockEndedEmploymentsEmpty).as('getEndedEmpty');
     cy.visit('http://localhost:3000/min-personakt');

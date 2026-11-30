@@ -3,7 +3,6 @@
 import { useFoundationObjectStore } from '@services/foundation-object/foundation-object-service';
 import { FormLabel, Table } from '@sk-web-gui/react';
 import { useTranslation } from 'react-i18next';
-import dayjs from 'dayjs';
 import React from 'react';
 import { EmploymentCardData } from '@interfaces/employee/employee';
 import { FormOfEmployment } from '@data-contracts/backend/data-contracts';
@@ -56,15 +55,8 @@ export const EmploymentCard: React.FC<Props> = ({ data, headerSlot, footerSlot }
                   <p>{data.title}</p>
                 </div>
                 <div className="flex flex-col">
-                  <FormLabel>{t('common:employmentPeriodLabel')}</FormLabel>
-                  <p>
-                    {data.startDate
-                      ? t('common:employmentPeriod', {
-                          start: dayjs(data.startDate).format('YYYY-MM-DD'),
-                          end: data.endDate ? dayjs(data.endDate).format('YYYY-MM-DD') : t('common:ongoing'),
-                        })
-                      : '-'}
-                  </p>
+                  <FormLabel>{t('common:management')}</FormLabel>
+                  <p>{data.topOrgName}</p>
                 </div>
               </div>
               <div className="flex flex-col gap-24">
@@ -77,23 +69,18 @@ export const EmploymentCard: React.FC<Props> = ({ data, headerSlot, footerSlot }
                   </p>
                 </div>
 
-                <div className="flex flex-col">
-                  <FormLabel>{t('common:management')}</FormLabel>
-                  <p>{data.topOrgName}</p>
-                </div>
-              </div>
-              <div className="flex flex-col gap-24">
-                <div className="flex flex-col">
-                  <FormLabel>{t('common:unit')}</FormLabel>
-                  <p>{data.orgName}</p>
-                </div>
-
                 {data.variant === 'ongoing' && (
                   <div className="flex flex-col">
                     <FormLabel>{t('common:formOfEmployment')}</FormLabel>
                     <p>{getFormOfEmploymentLabel(data.formOfEmploymentId, formOfEmployments, t)}</p>
                   </div>
                 )}
+              </div>
+              <div className="flex flex-col gap-24">
+                <div className="flex flex-col">
+                  <FormLabel>{t('common:unit')}</FormLabel>
+                  <p>{data.orgName}</p>
+                </div>
               </div>
             </div>
             {footerSlot}
