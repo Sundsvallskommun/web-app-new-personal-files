@@ -111,14 +111,6 @@ export const DocumentsUpload: React.FC<{
           value: `${personId}`,
         },
         {
-          key: 'startDate',
-          value: `${emp.startDate}`,
-        },
-        {
-          key: 'endDate',
-          value: `${emp.endDate}`,
-        },
-        {
           key: 'topOrgId',
           value: `${emp.topOrgId}`,
         },

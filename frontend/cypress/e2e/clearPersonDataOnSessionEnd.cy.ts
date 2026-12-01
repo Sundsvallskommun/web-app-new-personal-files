@@ -16,7 +16,7 @@ const PERSON_STORAGE = {
   },
 };
 
-const PREFERENCE_STORAGE_KEY = `${Cypress.env('appName')}-admin-store`;
+const PREFERENCE_STORAGE_KEY = `${Cypress.expose('appName')}-admin-store`;
 
 const seedStorage = (win: Cypress.AUTWindow) => {
   Object.entries(PERSON_STORAGE).forEach(([key, value]) => {
@@ -25,17 +25,21 @@ const seedStorage = (win: Cypress.AUTWindow) => {
   win.localStorage.setItem(PREFERENCE_STORAGE_KEY, JSON.stringify({ state: { colorScheme: 'dark' }, version: 0 }));
 };
 
+const storedPersonDataHelper = () => {
+  return (
+    cy.intercept('GET', '**/me', { statusCode: 401, body: { message: 'NOT_AUTHORIZED' } }).as('getMe'),
+    cy.intercept('GET', '**/document/types', mockTypes),
+    cy.intercept('GET', '**/companies', mockCompanies),
+    cy.intercept('GET', '**/formofemployments', mockFormOfEmployments),
+    cy.intercept('GET', '**/user/avatar*', { statusCode: 200, body: '' }),
+    cy.visit('http://localhost:3000/min-personakt', { onBeforeLoad: seedStorage }),
+    cy.wait('@getMe')
+  );
+};
+
 describe('Stored person data when a session ends', () => {
   it('is cleared when the session has expired', () => {
-    cy.intercept('GET', '**/me', { statusCode: 401, body: { message: 'NOT_AUTHORIZED' } }).as('getMe');
-    cy.intercept('GET', '**/document/types', mockTypes);
-    cy.intercept('GET', '**/companies', mockCompanies);
-    cy.intercept('GET', '**/formofemployments', mockFormOfEmployments);
-    cy.intercept('GET', '**/user/avatar*', { statusCode: 200, body: '' });
-
-    cy.visit('http://localhost:3000/min-personakt', { onBeforeLoad: seedStorage });
-
-    cy.wait('@getMe');
+    storedPersonDataHelper();
 
     cy.window().should((win) => {
       expect(win.localStorage.getItem('employee-storage'), 'employee-storage').to.be.null;
@@ -44,15 +48,7 @@ describe('Stored person data when a session ends', () => {
   });
 
   it('keeps user preferences, which say nothing about a person', () => {
-    cy.intercept('GET', '**/me', { statusCode: 401, body: { message: 'NOT_AUTHORIZED' } }).as('getMe');
-    cy.intercept('GET', '**/document/types', mockTypes);
-    cy.intercept('GET', '**/companies', mockCompanies);
-    cy.intercept('GET', '**/formofemployments', mockFormOfEmployments);
-    cy.intercept('GET', '**/user/avatar*', { statusCode: 200, body: '' });
-
-    cy.visit('http://localhost:3000/min-personakt', { onBeforeLoad: seedStorage });
-
-    cy.wait('@getMe');
+    storedPersonDataHelper();
 
     cy.window().should((win) => {
       expect(PREFERENCE_STORAGE_KEY, 'preference key').to.not.contain('undefined');

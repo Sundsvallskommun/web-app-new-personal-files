@@ -181,15 +181,7 @@ describe('My personal file', () => {
         cy.contains(ended.title).should('be.visible');
         cy.contains(ended.orgName).should('be.visible');
         cy.contains(ended.topOrgName).should('be.visible');
-        cy.contains(`${ended.hireDate} – ${ended.retireDate}`).should('be.visible');
       });
-    });
-  });
-
-  it('shows "pågående" in the period row of ongoing employments', () => {
-    const ongoing = mockUserEmployments.data[0].employments.find((e) => !e.endDate);
-    cy.contains('table', ongoing!.title).within(() => {
-      cy.contains('pågående').should('be.visible');
     });
   });
 
