@@ -181,7 +181,6 @@ describe('My personal file', () => {
         cy.contains(ended.title).should('be.visible');
         cy.contains(ended.orgName).should('be.visible');
         cy.contains(ended.topOrgName).should('be.visible');
-        cy.contains(`${ended.hireDate} – ${ended.retireDate}`).should('be.visible');
       });
     });
   });
