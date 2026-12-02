@@ -38,14 +38,6 @@ const createDocument = ({
       key: 'partyId',
       value: 'babababa-aaaa-aaaaaaaa-bbbc0e598c2d',
     },
-    {
-      key: 'startDate',
-      value: '2025-01-01T00:00:00',
-    },
-    {
-      key: 'endDate',
-      value: 'null',
-    },
   ],
   municipalityId: '2281',
   registrationNumber,

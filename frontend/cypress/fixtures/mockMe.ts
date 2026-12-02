@@ -57,8 +57,6 @@ export const mockUserEmployments = {
       employments: [
         {
           companyId: 1,
-          startDate: '2025-01-01T00:00:00',
-          endDate: null,
           employmentType: 0,
           title: 'Verksamhetsutvecklare',
           managerCode: null,

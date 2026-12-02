@@ -1,6 +1,7 @@
 {
   "login": "logga in",
   "logout": "logga ut",
+  "loggedInWith": "Inloggad med {{method}}",
   "searchPersonalFile": "Sök personakt",
   "myEmployees": "Mina medarbetare",
   "searchEmployee": "Sök efter medarbetare",
@@ -19,7 +20,6 @@
   "municipality": "Kommun",
   "management": "Förvaltning",
   "unit": "Enhet",
-  "startDate": "Startdatum",
   "hourlyPaid": "Timavlönade",
   "missingInformation": "Saknar information",
   "noEmploymentsToShow": "Inga anställningar att visa",

@@ -8,6 +8,8 @@
   "scripts": {
     "predev": "yarn generate:middleware-envs",
     "dev": "cross-env TEST=true next dev",
+    "predev:oidc": "yarn generate:middleware-envs",
+    "dev:oidc": "cross-env DOTENV_CONFIG_PATH=.env.oidc.local NODE_OPTIONS=\"--require dotenv/config\" TEST=true next dev",
     "prebuild": "yarn generate:middleware-envs",
     "build": "yarn lint && yarn type-check && next build",
     "prebuild:test": "yarn generate:middleware-envs",
@@ -66,7 +68,7 @@
     "babel-jest": "^29.7.0",
     "babel-plugin-istanbul": "^6.1.1",
     "cross-env": "^7.0.3",
-    "cypress": "^14.5.4",
+    "cypress": "^16.4.0",
     "dotenv": "^16.6.1",
     "envalid": "^8.2.0",
     "eslint": "^9.39.5",

@@ -41,8 +41,6 @@ export interface Employee {
 
 export interface Employment {
   companyId?: number;
-  startDate?: string;
-  endDate?: string | null;
   employmentType?: number;
   title?: string | null;
   managerCode?: string | null;
@@ -124,8 +122,6 @@ export interface NormalizedEmployment {
   topOrgId?: number;
   topOrgName?: string | null;
   orgName?: string | null;
-  startDate?: string | null;
-  endDate?: string | null;
 }
 
 export type EmploymentCardData =

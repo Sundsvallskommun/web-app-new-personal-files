@@ -24,6 +24,17 @@ const validateEnv = () => {
     REDIS_PASSWORD: str({ default: '' }),
     APP_ENV: str({ choices: ['test', 'production'], default: 'test' }),
   });
+
+  if (process.env.OIDC_ENABLED === 'true') {
+    cleanEnv(process.env, {
+      OIDC_ISSUER_URL: url(),
+      OIDC_CLIENT_ID: str(),
+      OIDC_CALLBACK_URL: url(),
+      SAML_SUCCESS_REDIRECT: url(),
+      WSO2_TOKEN_EXCHANGE_ASSERTION: str({ choices: ['access_token', 'id_token'], default: 'access_token' }),
+      WSO2_TOKEN_EXCHANGE_GRANT: str({ choices: ['token_exchange', 'jwt_bearer'], default: 'token_exchange' }),
+    });
+  }
 };
 
 export default validateEnv;

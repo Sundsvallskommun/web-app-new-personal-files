@@ -37,8 +37,6 @@ export const EndedEmployments: React.FC<Props> = ({ endedEmployments, personId, 
           topOrgId: emp.topOrgId,
           topOrgName: emp.topOrgName,
           orgName: emp.orgName,
-          startDate: emp.hireDate,
-          endDate: emp.retireDate,
         };
 
         const canUpload =
