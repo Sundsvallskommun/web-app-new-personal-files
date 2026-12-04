@@ -9,6 +9,7 @@ import {
 import { HttpException } from '@exceptions/HttpException';
 import { User } from '@interfaces/users.interface';
 import { applyCurrentPermissionsToSessionUser } from '@services/authorization.service';
+import { logger } from '@utils/logger';
 import express from 'express';
 import session from 'express-session';
 import passport from 'passport';
@@ -79,6 +80,33 @@ describe('API gateway user token', () => {
     });
     expect(apiGatewayUserToken.accessToken).toBe('api-gateway-user-token');
     expect(apiGatewayUserToken.expiresAt).toBeGreaterThan(Date.now());
+  });
+
+  it('logs the issuer and audience of the assertion, but not the assertion itself, when the exchange fails', async () => {
+    const loggedWarnings = vi.spyOn(logger, 'warn').mockImplementation(() => logger);
+    const unsignedAssertion = [
+      Buffer.from(JSON.stringify({ alg: 'none' })).toString('base64url'),
+      Buffer.from(JSON.stringify({ iss: 'https://onegate.example/wso2labb', aud: ['wso2labb', 'other'] })).toString(
+        'base64url',
+      ),
+      'signature',
+    ].join('.');
+    tokenEndpoint.mockRejectedValueOnce(new Error('Request failed with status code 400'));
+
+    await expect(exchangeOidcTokenForApiGatewayUserToken(unsignedAssertion)).rejects.toThrow();
+
+    const loggedMessage = String(loggedWarnings.mock.calls[0][0]);
+    expect(loggedMessage).toContain('assertion iss: https://onegate.example/wso2labb, aud: wso2labb,other');
+    expect(loggedMessage).not.toContain(unsignedAssertion);
+  });
+
+  it('logs that the assertion has no issuer or audience when it is not a JWT', async () => {
+    const loggedWarnings = vi.spyOn(logger, 'warn').mockImplementation(() => logger);
+    tokenEndpoint.mockRejectedValueOnce(new Error('Request failed with status code 400'));
+
+    await expect(exchangeOidcTokenForApiGatewayUserToken('opaque-token')).rejects.toThrow();
+
+    expect(String(loggedWarnings.mock.calls[0][0])).toContain('assertion iss: none, aud: none');
   });
 
   it('exchanges the MobilityGuard token with the JWT bearer grant when WSO2_TOKEN_EXCHANGE_GRANT is jwt_bearer', async () => {
