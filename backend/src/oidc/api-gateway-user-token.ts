@@ -49,6 +49,20 @@ const describeTokenEndpointError = (error: unknown) => {
     .replace(/[\r\n]/g, ' ');
 };
 
+const unverifiedJwtPayloadClaims = (token: string | undefined) => {
+  try {
+    return Object(JSON.parse(Buffer.from(token?.split('.')[1] ?? '', 'base64url').toString('utf-8')));
+  } catch {
+    return {};
+  }
+};
+
+const describeAssertionIssuerAndAudience = (assertion: string | undefined) => {
+  const { iss, aud } = unverifiedJwtPayloadClaims(assertion);
+  const audience = [aud].flat().filter(Boolean).join(',');
+  return `assertion iss: ${iss || 'none'}, aud: ${audience || 'none'}`.replace(/[\r\n]/g, ' ');
+};
+
 export const sessionTokensFromOidcResponse = (
   tokens: OidcTokenResponse,
   previousTokens: OidcSessionTokens = {},
@@ -88,7 +102,9 @@ export const exchangeOidcTokenForApiGatewayUserToken = async (
     });
     return { accessToken: data.access_token, expiresAt: Date.now() + data.expires_in * 1000 };
   } catch (error) {
-    logger.warn(`API gateway token exchange failed: ${describeTokenEndpointError(error)}`);
+    logger.warn(
+      `API gateway token exchange failed: ${describeTokenEndpointError(error)} | ${describeAssertionIssuerAndAudience(assertion)}`,
+    );
     throw error;
   }
 };
